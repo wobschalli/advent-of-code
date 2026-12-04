@@ -43,5 +43,22 @@
 #define BETWEEN(a, b, c) (((a) > (b)) && ((a) < (c)))
 #define BETWEEN_INCLUSIVE(a, b, c) (((a) >= (b)) && ((a) <= (c)))
 
+static inline void sb_gsub(String_Builder *sb, char pattern, char replacement) {
+  if (pattern == replacement) return;
+
+  size_t writeIndex = 0;
+  for (size_t i = 0; i < sb->count; ++i) {
+    if (sb->items[i] == pattern) {
+      if (replacement != '\0') {
+        sb->items[writeIndex++] = replacement;
+      }
+    } else {
+        sb->items[writeIndex++] = sb->items[i];
+    }
+  }
+
+  sb->count = writeIndex;
+}
+
 #endif // AOC_H_
 
