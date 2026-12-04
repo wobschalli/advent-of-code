@@ -5,8 +5,6 @@
 #include <stdbool.h>
 #include <assert.h>
 
-// Requires nob.h (NOB_STRIP_PREFIX) and arena.h to be included before this header
-
 typedef struct {
     int dx, dy;
 } Dir;

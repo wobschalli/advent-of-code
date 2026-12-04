@@ -33,5 +33,15 @@
 #define GRID_IMPLEMENTATION
 #include "grid.h"
 
+#define MATRIX_IMPLEMENTATION
+#include "matrix.h"
+
+#define MIN(a, b) (((a) < (b)) ? (a) : (b))
+#define MAX(a, b) (((a) > (b)) ? (a) : (b))
+#define EPSILON 0.00001f
+#define F_COMPARE(a, b) (fabsf((float)(a) - (float)(b)) < EPSILON)
+#define BETWEEN(a, b, c) (((a) > (b)) && ((a) < (c)))
+#define BETWEEN_INCLUSIVE(a, b, c) (((a) >= (b)) && ((a) <= (c)))
+
 #endif // AOC_H_
 
